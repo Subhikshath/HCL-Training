@@ -1,4 +1,9 @@
+
 package CanteenBooking.com.wallet.entity;
 
-public class WalletTransactionType {
+public enum WalletTransactionType {
+
+    MOCK_TOP_UP,
+    ORDER_PAYMENT,
+    REFUND
 }

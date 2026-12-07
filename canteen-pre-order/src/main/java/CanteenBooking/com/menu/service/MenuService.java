@@ -6,6 +6,9 @@ import CanteenBooking.com.canteen.entity.CanteenOperatingDay;
 import CanteenBooking.com.canteen.entity.ContractStatus;
 import CanteenBooking.com.canteen.repository.CanteenOperatingDayRepository;
 import CanteenBooking.com.canteen.repository.CanteenRepository;
+
+import CanteenBooking.com.inventory.repository.InventoryRepository;
+
 import CanteenBooking.com.menu.dto.DailyMenuRequest;
 import CanteenBooking.com.menu.dto.DailyMenuResponse;
 import CanteenBooking.com.menu.dto.MenuItemRequest;
@@ -13,10 +16,12 @@ import CanteenBooking.com.menu.dto.MenuItemResponse;
 import CanteenBooking.com.menu.entity.DailyMenu;
 import CanteenBooking.com.menu.entity.MenuItem;
 import CanteenBooking.com.menu.repository.DailyMenuRepository;
+
 import CanteenBooking.com.session.entity.CanteenSession;
 import CanteenBooking.com.session.entity.OperatingMode;
 import CanteenBooking.com.session.entity.SessionType;
 import CanteenBooking.com.session.repository.CanteenSessionRepository;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -30,21 +35,26 @@ public class MenuService {
     private final CanteenOperatingDayRepository operatingDayRepository;
     private final CanteenSessionRepository sessionRepository;
     private final DailyMenuRepository dailyMenuRepository;
+    private final InventoryRepository inventoryRepository;
 
     public MenuService(
             CanteenRepository canteenRepository,
             CanteenOperatingDayRepository operatingDayRepository,
             CanteenSessionRepository sessionRepository,
-            DailyMenuRepository dailyMenuRepository) {
+            DailyMenuRepository dailyMenuRepository,
+            InventoryRepository inventoryRepository) {
+
         this.canteenRepository = canteenRepository;
         this.operatingDayRepository = operatingDayRepository;
         this.sessionRepository = sessionRepository;
         this.dailyMenuRepository = dailyMenuRepository;
+        this.inventoryRepository = inventoryRepository;
     }
 
     @Transactional
     public DailyMenuResponse createTodayMenu(
-            Long canteenId, DailyMenuRequest request) {
+            Long canteenId,
+            DailyMenuRequest request) {
 
         LocalDate today = LocalDate.now();
 
@@ -174,7 +184,6 @@ public class MenuService {
                 .toList();
     }
 
-
     @Transactional(readOnly = true)
     public List<DailyMenuResponse> getTodayMenusBySession(
             Long canteenId,
@@ -215,20 +224,32 @@ public class MenuService {
                 .toList();
     }
 
-
     private DailyMenuResponse toResponse(DailyMenu menu) {
 
         List<MenuItemResponse> items = menu.getItems()
                 .stream()
-                .map(item -> new MenuItemResponse(
-                        item.getId(),
-                        item.getName(),
-                        item.getDescription(),
-                        item.getPrice(),
-                        item.getMenuType(),
-                        item.isAvailable(),
-                        item.getSideDishes()
-                ))
+                .map(item -> {
+
+                    int quantity = inventoryRepository
+                            .findByMenuItemId(item.getId())
+                            .map(inventory ->
+                                    inventory.getAvailableQuantity())
+                            .orElse(0);
+
+                    boolean available =
+                            item.isAvailable() && quantity > 0;
+
+                    return new MenuItemResponse(
+                            item.getId(),
+                            item.getName(),
+                            item.getDescription(),
+                            item.getPrice(),
+                            item.getMenuType(),
+                            available,
+                            item.getSideDishes(),
+                            quantity
+                    );
+                })
                 .toList();
 
         Long sessionId = menu.getSession() == null
