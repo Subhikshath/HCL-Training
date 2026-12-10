@@ -1,0 +1,63 @@
+ Daily Task/Day 11/.idea/Day 11.iml                 |   9 [32m++[m
+ Daily Task/Day 11/.idea/misc.xml                   |   6 [32m++[m
+ Daily Task/Day 11/.idea/modules.xml                |   8 [32m++[m
+ Daily Task/Day 11/.idea/vcs.xml                    |   6 [32m++[m
+ Daily Task/Day 11/.idea/workspace.xml              |  55 [32m++++++++++[m
+ Daily Task/Day 13/.idea/Day 13.iml                 |   9 [32m++[m
+ Daily Task/Day 13/.idea/misc.xml                   |   6 [32m++[m
+ Daily Task/Day 13/.idea/modules.xml                |   8 [32m++[m
+ Daily Task/Day 13/.idea/vcs.xml                    |   6 [32m++[m
+ Daily Task/Day 13/.idea/workspace.xml              |  55 [32m++++++++++[m
+ Daily Task/Day 14/.idea/Day 14.iml                 |   9 [32m++[m
+ Daily Task/Day 14/.idea/misc.xml                   |   6 [32m++[m
+ Daily Task/Day 14/.idea/modules.xml                |   8 [32m++[m
+ Daily Task/Day 14/.idea/vcs.xml                    |   6 [32m++[m
+ Daily Task/Day 14/.idea/workspace.xml              |  55 [32m++++++++++[m
+ .../Day 15/Daily Task/Day 16/PriceAggregator.java  |   0
+ .../Day 15/Daily Task/Day 16/PriceService.java     |   0
+ Daily Task/Day 15/Daily Task/Day 16/README.md      |   0
+ Daily Task/Day 15/Daily Task/Day 16/Supplier.java  |   0
+ Daily Task/Day 16/Daily Task/Day 17/README.md      |   0
+ .../Daily Task/Day 17/src/main/java/Circle.java    |   0
+ .../Daily Task/Day 17/src/main/java/Rectangle.java |   0
+ .../Daily Task/Day 17/src/main/java/Shape.java     |   0
+ .../Day 17/src/main/java/ShapeInvoiceLab.java      |   0
+ .../Daily Task/Day 17/src/main/java/Triangle.java  |   0
+ Daily Task/Day 17/.idea/.gitignore                 |   5 [32m+[m
+ Daily Task/Day 17/.idea/Day 17.iml                 |   9 [32m++[m
+ Daily Task/Day 17/.idea/misc.xml                   |   6 [32m++[m
+ Daily Task/Day 17/.idea/modules.xml                |   8 [32m++[m
+ Daily Task/Day 17/.idea/vcs.xml                    |   6 [32m++[m
+ Daily Task/Day 17/README.md                        |   0
+ Daily Task/Day 17/out/Circle.class                 | Bin [31m0[m -> [32m1077[m bytes
+ Daily Task/Day 17/out/Rectangle.class              | Bin [31m0[m -> [32m1198[m bytes
+ Daily Task/Day 17/out/Shape.class                  | Bin [31m0[m -> [32m168[m bytes
+ Daily Task/Day 17/out/ShapeInvoiceLab.class        | Bin [31m0[m -> [32m3793[m bytes
+ Daily Task/Day 17/out/Triangle.class               | Bin [31m0[m -> [32m1191[m bytes
+ Daily Task/Day 17/src/main/java/Circle.java        |   3 [32m+[m
+ Daily Task/Day 17/src/main/java/Rectangle.java     |   4 [32m+[m
+ Daily Task/Day 17/src/main/java/Shape.java         |   4 [32m+[m
+ .../Day 17/src/main/java/ShapeInvoiceLab.java      | 111 [32m+++++++++++++++++++++[m
+ Daily Task/Day 17/src/main/java/Triangle.java      |   4 [32m+[m
+ Daily Task/Day 18/.idea/.gitignore                 |   5 [32m+[m
+ Daily Task/Day 18/.idea/Day 18.iml                 |   9 [32m++[m
+ Daily Task/Day 18/.idea/misc.xml                   |   6 [32m++[m
+ Daily Task/Day 18/.idea/modules.xml                |   8 [32m++[m
+ Daily Task/Day 18/.idea/vcs.xml                    |   6 [32m++[m
+ Daily Task/Day 18/01_Original_Data.md              |  46 [32m+++++++++[m
+ Daily Task/Day 18/02_First_Normal_Form.md          |  45 [32m+++++++++[m
+ Daily Task/Day 18/03_Second_Normal_Form.md         |  75 [32m++++++++++++++[m
+ Daily Task/Day 18/04_Third_Normal_Form.md          |  91 [32m+++++++++++++++++[m
+ Daily Task/Day 18/05_ER_Diagram.md                 |  76 [32m++++++++++++++[m
+ Daily Task/Day 18/README.md                        |  81 [32m+++++++++++++++[m
+ Daily Task/Day 19/.idea/.gitignore                 |   5 [32m+[m
+ Daily Task/Day 19/.idea/Day 19.iml                 |   9 [32m++[m
+ Daily Task/Day 19/.idea/misc.xml                   |   6 [32m++[m
+ Daily Task/Day 19/.idea/modules.xml                |   8 [32m++[m
+ Daily Task/Day 19/.idea/vcs.xml                    |   6 [32m++[m
+ Daily Task/Day 19/01_Create_Tables.sql             |  30 [32m++++++[m
+ Daily Task/Day 19/02_Insert_Data.sql               |  50 [32m++++++++++[m
+ Daily Task/Day 19/03_Filtering_Sorting_Queries.sql |  86 [32m++++++++++++++++[m
+ Daily Task/Day 19/04_Safe_Updates_Transaction.sql  |  62 [32m++++++++++++[m
+ Daily Task/Day 19/README.md                        |  78 [32m+++++++++++++++[m
+ 62 files changed, 1200 insertions(+)
