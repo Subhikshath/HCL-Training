@@ -1,0 +1,173 @@
+mysql> SOURCE Assignment5.sql;
+Query OK, 1 row affected (0.02 sec)
+
+Database changed
+Query OK, 0 rows affected (0.04 sec)
+
+Query OK, 0 rows affected (0.02 sec)
+
+Query OK, 0 rows affected (0.03 sec)
+
+Query OK, 10 rows affected, 4 warnings (0.01 sec)
+Records: 10  Duplicates: 0  Warnings: 4
+
+Query OK, 5 rows affected, 3 warnings (0.00 sec)
+Records: 5  Duplicates: 0  Warnings: 3
+
+Query OK, 14 rows affected, 5 warnings (0.01 sec)
+Records: 14  Duplicates: 0  Warnings: 5
+
++----------------+
+| total_students |
++----------------+
+|             10 |
++----------------+
+1 row in set (0.00 sec)
+
++---------------+
+| total_courses |
++---------------+
+|             5 |
++---------------+
+1 row in set (0.00 sec)
+
++-------------------+
+| total_enrollments |
++-------------------+
+|                14 |
++-------------------+
+1 row in set (0.00 sec)
+
++------------+--------------+------------+--------------------+----------------+
+| student_id | student_name | department | email              | admission_date |
++------------+--------------+------------+--------------------+----------------+
+|          1 | Arun Kumar   | CSE        | arun@example.com   | 2025-06-10     |
+|          4 | Divya Sri    | CSE        | divya@example.com  | 2025-06-13     |
+|          8 | Harini Devi  | CSE        | harini@example.com | 2025-06-17     |
++------------+--------------+------------+--------------------+----------------+
+3 rows in set (0.00 sec)
+
++------------+--------------+------------+--------------------+----------------+
+| student_id | student_name | department | email              | admission_date |
++------------+--------------+------------+--------------------+----------------+
+|          1 | Arun Kumar   | CSE        | arun@example.com   | 2025-06-10     |
+|          3 | Charan Raj   | IT         | charan@example.com | 2025-06-12     |
+|          4 | Divya Sri    | CSE        | divya@example.com  | 2025-06-13     |
+|          7 | Gokul Raj    | IT         | gokul@example.com  | 2025-06-16     |
+|          8 | Harini Devi  | CSE        | harini@example.com | 2025-06-17     |
+|         10 | Janani M     | IT         | janani@example.com | 2025-06-19     |
++------------+--------------+------------+--------------------+----------------+
+6 rows in set (0.00 sec)
+
++-----------+-------------------------+--------------+------------+
+| course_id | course_name             | category     | course_fee |
++-----------+-------------------------+--------------+------------+
+|       101 | Java Programming        | Programming  |   12000.00 |
+|       102 | SQL and Database Design | Database     |    8000.00 |
+|       103 | Web Development         | Development  |   15000.00 |
+|       104 | Python for Data Science | Data Science |   18000.00 |
++-----------+-------------------------+--------------+------------+
+4 rows in set (0.00 sec)
+
++------------+--------------+------------+------------------+----------------+
+| student_id | student_name | department | email            | admission_date |
++------------+--------------+------------+------------------+----------------+
+|          1 | Arun Kumar   | CSE        | arun@example.com | 2025-06-10     |
++------------+--------------+------------+------------------+----------------+
+1 row in set (0.00 sec)
+
++------------+--------------+-------------------------+-----------------+-------------+-----------+
+| student_id | student_name | course_name             | enrollment_date | final_score | status    |
++------------+--------------+-------------------------+-----------------+-------------+-----------+
+|          1 | Arun Kumar   | Java Programming        | 2026-01-05      |       88.00 | COMPLETED |
+|          1 | Arun Kumar   | SQL and Database Design | 2026-01-07      |       91.00 | COMPLETED |
+|          2 | Bala Murugan | Java Programming        | 2026-01-08      |       76.00 | COMPLETED |
+|          2 | Bala Murugan | Web Development         | 2026-01-09      |       82.00 | COMPLETED |
+|          3 | Charan Raj   | SQL and Database Design | 2026-01-11      |       79.00 | COMPLETED |
+|          3 | Charan Raj   | Python for Data Science | 2026-01-10      |       95.00 | COMPLETED |
+|          4 | Divya Sri    | Java Programming        | 2026-01-13      |       93.00 | COMPLETED |
+|          4 | Divya Sri    | Web Development         | 2026-01-12      |       89.00 | COMPLETED |
+|          5 | Ezhil Selvan | Cloud Fundamentals      | 2026-01-14      |       72.00 | COMPLETED |
+|          6 | Farah Ahmed  | Web Development         | 2026-01-16      |       90.00 | COMPLETED |
+|          6 | Farah Ahmed  | Python for Data Science | 2026-01-15      |       86.00 | COMPLETED |
+|          7 | Gokul Raj    | SQL and Database Design | 2026-01-17      |       84.00 | COMPLETED |
+|          8 | Harini Devi  | Java Programming        | 2026-01-18      |       97.00 | COMPLETED |
+|          9 | Irfan Ali    | Cloud Fundamentals      | 2026-01-19      |       80.00 | COMPLETED |
++------------+--------------+-------------------------+-----------------+-------------+-----------+
+14 rows in set (0.00 sec)
+
++------------+--------------+-------------------------+---------------+
+| student_id | student_name | course_name             | enrollment_id |
++------------+--------------+-------------------------+---------------+
+|          1 | Arun Kumar   | Java Programming        |          1001 |
+|          1 | Arun Kumar   | SQL and Database Design |          1002 |
+|          2 | Bala Murugan | Java Programming        |          1003 |
+|          2 | Bala Murugan | Web Development         |          1004 |
+|          3 | Charan Raj   | Python for Data Science |          1005 |
+|          3 | Charan Raj   | SQL and Database Design |          1006 |
+|          4 | Divya Sri    | Web Development         |          1007 |
+|          4 | Divya Sri    | Java Programming        |          1008 |
+|          5 | Ezhil Selvan | Cloud Fundamentals      |          1009 |
+|          6 | Farah Ahmed  | Python for Data Science |          1010 |
+|          6 | Farah Ahmed  | Web Development         |          1011 |
+|          7 | Gokul Raj    | SQL and Database Design |          1012 |
+|          8 | Harini Devi  | Java Programming        |          1013 |
+|          9 | Irfan Ali    | Cloud Fundamentals      |          1014 |
+|         10 | Janani M     | NULL                    |          NULL |
++------------+--------------+-------------------------+---------------+
+15 rows in set (0.00 sec)
+
++-----------+-------------------------+-------------------+---------------+
+| course_id | course_name             | total_enrollments | average_score |
++-----------+-------------------------+-------------------+---------------+
+|       101 | Java Programming        |                 4 |         88.50 |
+|       102 | SQL and Database Design |                 3 |         84.67 |
+|       103 | Web Development         |                 3 |         87.00 |
+|       104 | Python for Data Science |                 2 |         90.50 |
+|       105 | Cloud Fundamentals      |                 2 |         76.00 |
++-----------+-------------------------+-------------------+---------------+
+5 rows in set (0.00 sec)
+
+Query OK, 1 row affected (0.00 sec)
+
+Database changed
+Query OK, 0 rows affected (0.02 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 1 row affected (0.00 sec)
+
++----------------+------------------------+---------+
+| transaction_id | description            | amount  |
++----------------+------------------------+---------+
+|           9001 | Rollback demonstration | 5000.00 |
++----------------+------------------------+---------+
+1 row in set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Empty set (0.00 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 1 row affected (0.00 sec)
+
+Query OK, 0 rows affected (0.01 sec)
+
++----------------+----------------------+----------+
+| transaction_id | description          | amount   |
++----------------+----------------------+----------+
+|           9002 | Commit demonstration | 10000.00 |
++----------------+----------------------+----------+
+1 row in set (0.00 sec)
+
++----------------+----------------------+----------+
+| transaction_id | description          | amount   |
++----------------+----------------------+----------+
+|           9002 | Commit demonstration | 10000.00 |
++----------------+----------------------+----------+
+1 row in set (0.00 sec)
+
+mysql> notee;
