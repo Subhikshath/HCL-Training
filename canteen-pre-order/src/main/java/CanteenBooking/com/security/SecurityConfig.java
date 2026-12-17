@@ -1,3 +1,4 @@
+
 package CanteenBooking.com.security;
 
 import org.springframework.context.annotation.Bean;
@@ -31,38 +32,27 @@ public class SecurityConfig {
         this.userDetailsService = userDetailsService;
     }
 
-
     /*
      * BCrypt is used to encode and verify passwords.
      */
     @Bean
     public PasswordEncoder passwordEncoder() {
-
         return new BCryptPasswordEncoder();
     }
 
-
     /*
      * Authentication provider.
-     *
-     * Spring Security 7:
-     * UserDetailsService is passed through the constructor.
      */
     @Bean
     public DaoAuthenticationProvider authenticationProvider() {
 
         DaoAuthenticationProvider provider =
-                new DaoAuthenticationProvider(
-                        userDetailsService
-                );
+                new DaoAuthenticationProvider(userDetailsService);
 
-        provider.setPasswordEncoder(
-                passwordEncoder()
-        );
+        provider.setPasswordEncoder(passwordEncoder());
 
         return provider;
     }
-
 
     /*
      * AuthenticationManager is used during login
@@ -76,7 +66,6 @@ public class SecurityConfig {
         return configuration.getAuthenticationManager();
     }
 
-
     /*
      * Main Spring Security configuration.
      */
@@ -87,45 +76,52 @@ public class SecurityConfig {
 
         http
 
-                // We are using JWT, so CSRF is disabled.
+                // JWT authentication is stateless.
                 .csrf(csrf -> csrf.disable())
 
-                // JWT authentication is stateless.
                 .sessionManagement(session ->
                         session.sessionCreationPolicy(
                                 SessionCreationPolicy.STATELESS
                         )
                 )
 
+                // Authorization configuration.
                 .authorizeHttpRequests(auth -> auth
 
                         /*
-                         * Login does not require authentication.
+                         * Swagger UI and OpenAPI documentation
+                         * are publicly accessible.
+                         */
+                        .requestMatchers(
+                                "/swagger-ui/**",
+                                "/swagger-ui.html",
+                                "/v3/api-docs/**"
+                        ).permitAll()
+
+                        /*
+                         * Login API does not require authentication.
                          */
                         .requestMatchers(
                                 "/api/auth/login"
                         ).permitAll()
 
                         /*
-                         * Temporary access while we finish
-                         * authentication and authorization.
-                         *
-                         * We will secure these endpoints
-                         * after JWT testing is complete.
+                         * Temporary public access to canteen APIs.
+                         * Retained from your existing configuration.
                          */
                         .requestMatchers(
                                 "/api/canteens/**"
                         ).permitAll()
 
                         /*
-                         * Everything else requires authentication.
+                         * All remaining APIs require authentication.
                          */
                         .anyRequest().authenticated()
                 )
 
                 /*
-                 * Run our JWT filter before Spring Security's
-                 * username/password authentication filter.
+                 * Register JWT filter before
+                 * UsernamePasswordAuthenticationFilter.
                  */
                 .addFilterBefore(
                         jwtAuthenticationFilter,

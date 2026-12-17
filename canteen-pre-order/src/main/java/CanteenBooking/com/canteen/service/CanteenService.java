@@ -6,7 +6,8 @@ import CanteenBooking.com.canteen.entity.Canteen;
 import CanteenBooking.com.canteen.entity.ContractStatus;
 import CanteenBooking.com.canteen.repository.CanteenRepository;
 import CanteenBooking.com.common.exception.ResourceNotFoundException;
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -58,14 +59,14 @@ public class CanteenService {
         return convertToResponse(savedCanteen);
     }
 
-    @Transactional(readOnly = true)
-    public List<CanteenResponse> getAllCanteens() {
 
-        return canteenRepository.findAll()
-                .stream()
-                .map(this::convertToResponse)
-                .toList();
+    @Transactional(readOnly = true)
+    public Page<CanteenResponse> getAllCanteens(Pageable pageable) {
+
+        return canteenRepository.findAll(pageable)
+                .map(this::convertToResponse);
     }
+
 
     @Transactional(readOnly = true)
     public CanteenResponse getCanteenById(Long id) {

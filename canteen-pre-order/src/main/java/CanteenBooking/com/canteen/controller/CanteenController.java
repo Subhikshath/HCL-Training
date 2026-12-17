@@ -3,7 +3,10 @@ package CanteenBooking.com.canteen.controller;
 import CanteenBooking.com.canteen.dto.CanteenRequest;
 import CanteenBooking.com.canteen.dto.CanteenResponse;
 import CanteenBooking.com.canteen.service.CanteenService;
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import jakarta.validation.Valid;
 
 import org.springframework.http.ResponseEntity;
@@ -44,14 +47,30 @@ public class CanteenController {
     /*
      * STUDENT, STAFF and ADMIN can view all canteens.
      */
+
+    /*
+     * STUDENT, STAFF and ADMIN can view all canteens.
+     * Supports pagination and sorting.
+     */
     @GetMapping
     @PreAuthorize("hasAnyRole('STUDENT', 'STAFF', 'ADMIN')")
-    public ResponseEntity<List<CanteenResponse>> getAllCanteens() {
+    public ResponseEntity<Page<CanteenResponse>> getAllCanteens(
+
+            @PageableDefault(
+                    page = 0,
+                    size = 5,
+                    sort = "id",
+                    direction = Sort.Direction.ASC
+            )
+            Pageable pageable
+
+    ) {
 
         return ResponseEntity.ok(
-                canteenService.getAllCanteens()
+                canteenService.getAllCanteens(pageable)
         );
     }
+
 
 
     /*
